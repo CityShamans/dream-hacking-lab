@@ -20,14 +20,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{display:g
     <div class="brandline">✧ DREAM HACKING LAB</div>
     <div class="eyebrow" style="margin-top:8px">PRIVATE DREAM RESEARCH</div>
     <h1>Твоя личная лаборатория сновидений</h1>
-    <p class="muted">Доступ к дневнику и исследованиям открыт только авторизованному владельцу. Введи свой email — мы отправим одноразовый код.</p>
+    <p class="muted">Доступ к дневнику и исследованиям открыт только авторизованному владельцу. Введи свой email — мы отправим ссылку для входа. Нажми на неё в письме, чтобы открыть личную лабораторию.</p>
     <div id="setupNotice" class="notice" hidden>Остался шаг настройки: добавь URL проекта Supabase и публичный ключ в настройки приложения, затем обнови страницу.</div>
     <div class="field"><label for="authEmail">Твой email</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
-    <button class="btn primary" id="sendCodeBtn" onclick="sendLoginCode()">Получить код на email</button>
-    <div id="otpArea" hidden>
-      <div class="field"><label for="authOtp">Одноразовый код из письма</label><input id="authOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div>
-      <button class="btn primary" id="verifyCodeBtn" onclick="verifyLoginCode()">Войти в личную лабораторию</button>
-    </div>
+    <button class="btn primary" id="sendCodeBtn" onclick="sendLoginCode()">Отправить ссылку для входа</button>
     <div id="authMessage" class="auth-message" aria-live="polite"></div>
     <button class="btn" type="button" onclick="closeAuth()" style="margin-top:12px">Вернуться к открытой части</button>
     <p class="muted small">Публичная регистрация отключена. Войти сможет только аккаунт, заранее разрешённый владельцем базы данных.</p>
@@ -123,11 +119,11 @@ async function sendLoginCode(){
   if(!supabaseClient){setAuthMessage('Сервис авторизации ещё не настроен.',true);return;}
   const email=document.getElementById('authEmail').value.trim().toLowerCase();
   if(!email){setAuthMessage('Введи email.',true);return;}
-  setAuthBusy(true);setAuthMessage('Отправляем одноразовый код…');
+  setAuthBusy(true);setAuthMessage('Отправляем ссылку для входа…');
   const {error}=await supabaseClient.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
   setAuthBusy(false);
   if(error){setAuthMessage('Не удалось отправить код. Проверь адрес и настройки email: '+error.message,true);return;}
-  document.getElementById('otpArea').hidden=false;setAuthMessage('Код отправлен. Проверь входящие и папку «Спам».');
+  setAuthMessage('Письмо отправлено. Открой его и нажми «Sign in» — вход произойдёт автоматически. Проверь также папку «Спам».');
 }
 async function verifyLoginCode(){
   const email=document.getElementById('authEmail').value.trim().toLowerCase(),token=document.getElementById('authOtp').value.trim();
