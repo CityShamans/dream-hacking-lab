@@ -72,7 +72,7 @@ function readLegacyLocalData(){try{return Object.assign(empty(),JSON.parse(local
 function hasLegacyData(x){return (x.dreams||[]).length>0||Object.keys(x.checks||{}).length>0||!!x.experiment||(x.notes||[]).length>0}
 function setAuthMessage(message,isError=false){const el=document.getElementById('authMessage');el.textContent=message||'';el.classList.toggle('error',!!isError)}
 function setCloudState(message,isError=false){const el=document.getElementById('cloudState');if(el){el.textContent=message;el.style.color=isError?'var(--red)':'var(--cyan)'}}
-function setAuthBusy(busy){document.getElementById('sendCodeBtn').disabled=busy;document.getElementById('verifyCodeBtn').disabled=busy}
+function setAuthBusy(busy){const send=document.getElementById('sendCodeBtn');if(send)send.disabled=busy;const verify=document.getElementById('verifyCodeBtn');if(verify)verify.disabled=busy}
 function normalizedPayload(p){return Object.assign(empty(),p&&typeof p==='object'?p:{})}
 async function writeCloudSnapshot(snapshot){
   if(!supabaseClient||!currentUser)throw new Error('Нет активной личной сессии.');
@@ -145,7 +145,7 @@ function openAuth(){document.getElementById('authGate').hidden=false;document.ge
 function closeAuth(){document.getElementById('authGate').classList.remove('open');document.getElementById('authGate').hidden=true;}
 function lockApp(){
   clearTimeout(saveTimer);activeUserId=null;currentUser=null;data=empty();
-  closeAuth();document.getElementById('otpArea').hidden=true;document.getElementById('authOtp').value='';
+  closeAuth();
   updateAuthUI();renderAll();setAuthBusy(false);
 }
 async function logout(){if(supabaseClient)await supabaseClient.auth.signOut();lockApp();setAuthMessage('Ты вышел из личной лаборатории.')}
