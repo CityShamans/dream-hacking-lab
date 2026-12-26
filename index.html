@@ -67,8 +67,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{display:g
 <script>
 const KEY='dhl_v1';
 // Supabase publishable/anon key is intended for browser use. Never put a service-role key here.
-const SUPABASE_URL='PASTE_SUPABASE_PROJECT_URL_HERE';
-const SUPABASE_ANON_KEY='PASTE_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE';
+const SUPABASE_URL='https://filwmfrvfrhkrzkrmigq.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_efSYYfrIXla2VjesE7grlQ_NZAsjGgB';
 const empty=()=>({dreams:[],checks:{},experiment:null,notes:[]});
 let data=empty(), supabaseClient=null, currentUser=null, activeUserId=null, saveTimer=null;
 function readLegacyLocalData(){try{return Object.assign(empty(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return empty()}}
@@ -131,7 +131,7 @@ async function sendLoginCode(){
 }
 async function verifyLoginCode(){
   const email=document.getElementById('authEmail').value.trim().toLowerCase(),token=document.getElementById('authOtp').value.trim();
-  if(!email||!/^d{6}$/.test(token)){setAuthMessage('Введи email и шестизначный код из письма.',true);return;}
+  if(!email||!/^\d{6}$/.test(token)){setAuthMessage('Введи email и шестизначный код из письма.',true);return;}
   setAuthBusy(true);setAuthMessage('Проверяем код…');
   const {data:result,error}=await supabaseClient.auth.verifyOtp({email,token,type:'email'});
   setAuthBusy(false);
