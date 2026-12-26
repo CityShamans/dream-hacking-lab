@@ -86,9 +86,9 @@ async function unlockApp(user){
   if(!user||activeUserId===user.id)return;
   activeUserId=user.id;currentUser=user;setAuthBusy(true);setAuthMessage('Проверяем личный доступ и загружаем дневник…');
   try{
-    const {data:allowed,error:accessError}=await supabaseClient.rpc('can_access_dream_app');
+    const {data:allowedRow,error:accessError}=await supabaseClient.from('dream_app_access').select('enabled').eq('user_id',user.id).maybeSingle();
     if(accessError)throw new Error('Не удалось проверить разрешение. Выполни SQL-настройку из файла supabase-schema.sql.');
-    if(allowed!==true){activeUserId=null;currentUser=null;await supabaseClient.auth.signOut();setAuthBusy(false);setAuthMessage('Этот аккаунт ещё не добавлен в список разрешённых. Проверь шаг авторизации в инструкции.',true);return;}
+    if(!allowedRow||allowedRow.enabled!==true){activeUserId=null;currentUser=null;await supabaseClient.auth.signOut();setAuthBusy(false);setAuthMessage('Этот аккаунт ещё не добавлен в список разрешённых. Проверь шаг авторизации в инструкции.',true);return;}
     const {data:row,error}=await supabaseClient.from('dream_journal').select('payload').eq('user_id',user.id).maybeSingle();
     if(error)throw error;
     if(row&&row.payload){
