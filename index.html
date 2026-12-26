@@ -120,7 +120,7 @@ async function sendLoginCode(){
   const email=document.getElementById('authEmail').value.trim().toLowerCase();
   if(!email){setAuthMessage('Введи email.',true);return;}
   setAuthBusy(true);setAuthMessage('Отправляем ссылку для входа…');
-  const {error}=await supabaseClient.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+  const {error}=await supabaseClient.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://dream-hacking-lab.pages.dev/'} });
   setAuthBusy(false);
   if(error){setAuthMessage('Не удалось отправить код. Проверь адрес и настройки email: '+error.message,true);return;}
   setAuthMessage('Письмо отправлено. Открой его и нажми «Sign in» — вход произойдёт автоматически. Проверь также папку «Спам».');
